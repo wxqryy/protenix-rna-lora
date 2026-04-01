@@ -140,13 +140,13 @@ Trained on RTX 3090 24GB. Memory usage: **8–12 GB VRAM** (vs 80GB on A100 with
 
 | Config | Steps | TBM Threshold | Private Score |
 |--------|------:|--------------:|--------------:|
-| LoRA `r=8` | 5,000 | 0.1 | 0.248 |
-| LoRA `r=8` | 15,000 | 0.3 | 0.261 |
-| LoRA `r=64` | 200 | 0.3 | 0.261 |
-| `TBM` baseline | — | — | 0.374 |
+| LoRA `r=8` | 8,500 | 0.1 | 0.261 |
+| LoRA `r=8` | 15,000 | 0.3 | 0.172 |
+| LoRA `r=64` | 2000 | 0.3 | 0.261 |
+| `TBM` baseline | Protenix | 0.1 | 0.374 |
 
 **Key finding — LoRA rank bottleneck:**  
-`r=8` appears to be too restrictive for RNA 3D structure prediction. A higher rank (`r=64`) reached the same score (`0.261`) in just `200` steps, while `r=8` needed `15,000` steps to get there, which strongly suggests a representational bottleneck. For similar tasks, a more realistic range is likely **`r=64–128`** (roughly `30–40M` trainable parameters).
+`r=8` appears to be too restrictive for RNA 3D structure prediction. A higher rank (`r=64`) reached the same score (`0.261`) in just `2000` steps, while `r=8` needed `15,000` steps to get there, which strongly suggests a representational bottleneck. For similar tasks, a more realistic range is likely **`r=64–128`** (roughly `30–40M` trainable parameters).
 
 ---
 
@@ -172,4 +172,4 @@ See `requirements.txt` for the full list. Compatibility with older versions is n
 
 - [Protenix](https://github.com/bytedance/protenix) by ByteDance — base diffusion model (Apache 2.0)
 - [Nucleotide Transformer](https://huggingface.co/InstaDeepAI/nucleotide-transformer-500m-1000g) by InstaDeep — RNA language model
-- [Stanford RNA 3D Folding](https://www.kaggle.com/competitions/stanford-rna-3d-folding-2) — competition dataset
+- [Stanford RNA 3D Folding](https://www.kaggle.com/competitions/stanford-rna-3d-folding-2) — competition
