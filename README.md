@@ -1,5 +1,22 @@
 [English version](README_EN.md) | [Русская версия](README_RU.md)
 
+## Kaggle Notebook
+
+- [Inference notebook on Kaggle](https://www.kaggle.com/code/wxqryy/stanford-rna-3d-folding-top-1-solution)
+- Version: 5
+- Private score: 0.26158
+- Runtime: ~21 hours on NVIDIA P100
+- Based on the public notebook by sigmaborov / amirrezaaleyasin
+
+### My modifications
+
+- Integrated Nucleotide Transformer RNA embeddings
+- Added loading of the trained RNA adapter and LoRA weights
+- Implemented memory-efficient CPU checkpoint loading
+- Added `[CLS]` / `[SEP]` removal and RNA token alignment
+- Adapted the Protenix inference pipeline for offline Kaggle execution
+- Tested several checkpoints and TBM thresholds
+
 # RNA-LM × Protenix: LLM Embeddings for RNA 3D Structure Prediction
 
 A pipeline that injects RNA language model embeddings into the [Protenix](https://github.com/bytedance/protenix) diffusion model (AlphaFold 3 architecture) via a LoRA adapter, built for the [Stanford RNA 3D Folding — Part 2](https://www.kaggle.com/competitions/stanford-rna-3d-folding-2) Kaggle competition.
